@@ -11,7 +11,6 @@ Estou em uma jornada para desenvolver expertise em **sistemas de gestão**, comb
 -   **Backend**: Java para construir sistemas robustos e escaláveis
 -   **Frontend**: JavaScript/TypeScript
 -   **Automação**: Python para processos inteligentes e análise de dados
--   **Mobile**: React Native para soluções multiplataforma
 
 ### 💻 Tecnologias & Ferramentas
 
