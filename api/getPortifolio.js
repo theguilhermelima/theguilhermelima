@@ -1,16 +1,44 @@
 /**
  * API para coletar projetos do portfólio no GitHub
- * Filtra projetos por tópicos: "trabalho" e "estudo"
+ * Filtra projetos por tópicos: "data-engineering" e "data-science"
  */
 
 const GITHUB_USERNAME = 'theguilhermelima';
 const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos`;
+const PORTFOLIO_CACHE_KEY = 'guilherme-lima-portfolio-cache';
+const PORTFOLIO_CACHE_TTL = 60 * 60 * 1000;
+let portfolioRequest = null;
+
+function getCachedRepositories() {
+    try {
+        const cached = JSON.parse(localStorage.getItem(PORTFOLIO_CACHE_KEY));
+        return cached && Array.isArray(cached.repositories) ? cached : null;
+    } catch {
+        return null;
+    }
+}
+
+function cacheRepositories(repositories) {
+    try {
+        localStorage.setItem(PORTFOLIO_CACHE_KEY, JSON.stringify({
+            repositories,
+            cachedAt: Date.now()
+        }));
+    } catch {
+        // O portfólio continua funcionando sem cache persistente.
+    }
+}
 
 /**
  * Busca todos os repositórios do usuário no GitHub
  * @returns {Promise<Array>} Lista de repositórios
  */
 async function fetchAllRepositories() {
+    const cached = getCachedRepositories();
+    if (cached && Date.now() - cached.cachedAt < PORTFOLIO_CACHE_TTL) {
+        return cached.repositories;
+    }
+
     try {
         const response = await fetch(GITHUB_API_URL, {
             headers: {
@@ -19,13 +47,20 @@ async function fetchAllRepositories() {
         });
 
         if (!response.ok) {
+            if (cached) {
+                return cached.repositories;
+            }
             throw new Error(`Erro ao buscar repositórios: ${response.status}`);
         }
 
         const repos = await response.json();
+        cacheRepositories(repos);
         return repos;
     } catch (error) {
         console.error('Erro ao buscar repositórios:', error);
+        if (cached) {
+            return cached.repositories;
+        }
         return [];
     }
 }
@@ -72,51 +107,73 @@ function formatRepository(repo) {
  * @returns {Promise<Object>} Projetos organizados
  */
 async function getPortfolio() {
-    try {
-        const allRepos = await fetchAllRepositories();
+    if (portfolioRequest) {
+        return portfolioRequest;
+    }
 
-        if (allRepos.length === 0) {
-            return {
-                all: [],
-                trabalho: [],
-                estudo: [],
-                total: 0
-            };
-        }
+    portfolioRequest = (async () => {
+        try {
+            const allRepos = await fetchAllRepositories();
+
+            if (allRepos.length === 0) {
+                return {
+                    all: [],
+                    dataEngineering: [],
+                    dataScience: [],
+                    total: 0,
+                    stats: {
+                        totalRepos: 0,
+                        dataEngineeringCount: 0,
+                        dataScienceCount: 0,
+                        languages: [],
+                        totalStars: 0
+                    }
+                };
+            }
 
         // Filtra projetos excluindo forks (opcional)
         const ownRepos = allRepos.filter(repo => !repo.fork);
 
         // Filtra por tópicos
-        const trabalhoRepos = filterByTopic(ownRepos, 'trabalho');
-        const estudoRepos = filterByTopic(ownRepos, 'estudo');
+        const dataEngineeringRepos = filterByTopic(ownRepos, 'data-engineering');
+        const dataScienceRepos = filterByTopic(ownRepos, 'data-science');
 
         // Formata os dados
         const portfolio = {
             all: ownRepos.map(formatRepository),
-            trabalho: trabalhoRepos.map(formatRepository),
-            estudo: estudoRepos.map(formatRepository),
+            dataEngineering: dataEngineeringRepos.map(formatRepository),
+            dataScience: dataScienceRepos.map(formatRepository),
             total: ownRepos.length,
             stats: {
                 totalRepos: ownRepos.length,
-                trabalhoCount: trabalhoRepos.length,
-                estudoCount: estudoRepos.length,
+                dataEngineeringCount: dataEngineeringRepos.length,
+                dataScienceCount: dataScienceRepos.length,
                 languages: getLanguageStats(ownRepos),
                 totalStars: ownRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0)
             }
         };
 
         return portfolio;
-    } catch (error) {
+        } catch (error) {
         console.error('❌ Erro ao obter portfólio:', error);
         return {
             all: [],
-            trabalho: [],
-            estudo: [],
+            dataEngineering: [],
+            dataScience: [],
             total: 0,
+            stats: {
+                totalRepos: 0,
+                dataEngineeringCount: 0,
+                dataScienceCount: 0,
+                languages: [],
+                totalStars: 0
+            },
             error: error.message
         };
-    }
+        }
+    })();
+
+    return portfolioRequest;
 }
 
 /**
@@ -139,21 +196,21 @@ function getLanguageStats(repositories) {
 }
 
 /**
- * Busca projetos de trabalho
- * @returns {Promise<Array>} Projetos de trabalho
+ * Busca projetos de engenharia de dados
+ * @returns {Promise<Array>} Projetos de engenharia de dados
  */
-async function getTrabalhoProjects() {
+async function getDataEngineeringProjects() {
     const portfolio = await getPortfolio();
-    return portfolio.trabalho;
+    return portfolio.dataEngineering;
 }
 
 /**
- * Busca projetos de estudo
- * @returns {Promise<Array>} Projetos de estudo
+ * Busca projetos de ciência de dados
+ * @returns {Promise<Array>} Projetos de ciência de dados
  */
-async function getEstudoProjects() {
+async function getDataScienceProjects() {
     const portfolio = await getPortfolio();
-    return portfolio.estudo;
+    return portfolio.dataScience;
 }
 
 /**
@@ -170,8 +227,8 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         getPortfolio,
         getAllProjects,
-        getTrabalhoProjects,
-        getEstudoProjects,
+        getDataEngineeringProjects,
+        getDataScienceProjects,
         filterByTopic
     };
 }

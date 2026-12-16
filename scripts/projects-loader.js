@@ -47,30 +47,39 @@ function getLanguageColor(language) {
 async function loadPinnedProjectsTab() {
     try {
         const portfolio = await getPortfolio();
-        const trabalhoProjects = portfolio.trabalho;
+        renderProjectCategory('data-engineering', portfolio.dataEngineering);
+        renderProjectCategory('data-science', portfolio.dataScience);
+    } catch (error) {
+        console.error('❌ Erro ao carregar projetos:', error);
+        ['data-engineering', 'data-science'].forEach(category => {
+            const tab = document.getElementById(category);
+            if (tab) {
+                tab.innerHTML = `
+                    <div class="error-message">
+                        <p>❌ Erro ao carregar projetos.</p>
+                        <p style="font-size: 12px; color: var(--text-secondary);">${error.message}</p>
+                    </div>
+                `;
+            }
+        });
+    }
+}
 
-        const projectsTab = document.getElementById('projects');
+function renderProjectCategory(category, projects) {
+    const tab = document.getElementById(category);
+    if (!tab) return;
 
-        if (!projectsTab) {
-            console.error('❌ Aba de projetos não encontrada');
-            return;
-        }
+    if (!projects || projects.length === 0) {
+        tab.innerHTML = `
+            <div class="no-projects">
+                <p>Nenhum projeto encontrado nesta categoria.</p>
+            </div>
+        `;
+        return;
+    }
 
-        if (trabalhoProjects.length === 0) {
-            projectsTab.innerHTML = `
-                <div class="no-projects">
-                    <p>� Nenhum projeto de trabalho encontrado.</p>
-                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">
-                        Adicione o tópico "trabalho" aos seus repositórios no GitHub para exibi-los aqui.
-                    </p>
-                </div>
-            `;
-            return;
-        }
-
-        let projectsHTML = '<div class="projects-grid">';
-
-        trabalhoProjects.forEach(project => {
+    let projectsHTML = '<div class="projects-grid">';
+    projects.forEach(project => {
             const languageColor = project.language ? getLanguageColor(project.language) : '#858585';
 
             projectsHTML += `
@@ -102,24 +111,10 @@ async function loadPinnedProjectsTab() {
                     ` : ''}
                 </div>
             `;
-        });
+    });
 
-        projectsHTML += '</div>';
-        projectsTab.innerHTML = projectsHTML;
-
-    } catch (error) {
-        console.error('❌ Erro ao carregar projetos de trabalho:', error);
-
-        const projectsTab = document.getElementById('projects');
-        if (projectsTab) {
-            projectsTab.innerHTML = `
-                <div class="error-message">
-                    <p>❌ Erro ao carregar projetos.</p>
-                    <p style="font-size: 12px; color: var(--text-secondary);">${error.message}</p>
-                </div>
-            `;
-        }
-    }
+    projectsHTML += '</div>';
+    tab.innerHTML = projectsHTML;
 }
 
 /**

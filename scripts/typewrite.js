@@ -1,8 +1,8 @@
-const texto = "Engenheiro de Software";
+const texto = "Engenheiro de Software | Pós-graduando em Engenharia de Dados | Analista de Dados";
 const elemento = document.getElementById("maquina");
 
 let i = 0;
-const velocidade = 120; // milissegundos entre cada letra
+const velocidade = 60; // milissegundos entre cada letra
 
 function escrever() {
   if (i < texto.length) {
