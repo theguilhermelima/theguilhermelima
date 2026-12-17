@@ -1,49 +1,82 @@
-## Olá! Eu sou o Walison Lima 👋
+# Olá! Eu sou Guilherme Lima 👋
 
-Sou **Engenharia de Software**, apaixonado por resolver problemas e criar soluções eficientes. Sou uma pessoa flexível com habilidades técnicas, sempre buscando aproveitar ao máximo as ferramentas disponíveis para construir sistemas que realmente fazem a diferença.
+**Engenheiro de Software | Pós-graduando em Engenharia de Dados**
 
-### 🎯 Meu Foco Atual
+Sou engenheiro de software, com quase 6 anos de experiência em Tecnologia da Informação. Tenho experiência com administração de bancos de dados, infraestrutura de TI e desenvolvimento de soluções para resolver problemas operacionais.
 
-Estou em uma jornada para desenvolver expertise em **sistemas de gestão**, combinando desenvolvimento web, backend robusto e automação inteligente. Meu objetivo é criar sistemas que centralizem dados, otimizem processos e integrem automação com IA para melhorar a gestão empresarial.
+Atualmente, direciono meus estudos e projetos para **Engenharia de Dados**, explorando integração, transformação, armazenamento e processamento de dados, além do desenvolvimento de aplicações e automações.
 
-**Stack em desenvolvimento:**
+## 🎯 Foco Atual
 
--   **Backend**: Java para construir sistemas robustos e escaláveis
--   **Frontend**: JavaScript/TypeScript
--   **Automação**: Python para processos inteligentes e análise de dados
+Meu objetivo é desenvolver soluções que conectem software e dados, transformando processos complexos em sistemas eficientes, confiáveis e automatizados.
 
-### 💻 Tecnologias & Ferramentas
+Tenho interesse especial em:
 
-<div style="display: inline_block"><br>
-  <img align="center" alt="JavaScript" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg">
-  <img align="center" alt="TypeScript" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg">
-  <img align="center" alt="React" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg">
-  <img align="center" alt="Vue" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original.svg">
-  <img align="center" alt="Python" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
-  <img align="center" alt="Java" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg">
-</div>
+- Engenharia de Dados e construção de pipelines ETL.
+- Processamento e transformação de dados com Python e Pandas.
+- Bancos de dados relacionais e modelagem de dados.
+- Orquestração de processos com Apache Airflow.
+- Desenvolvimento de aplicações e automação de processos.
 
-### 🚀 Sobre Mim
+## 💻 Tecnologias e Ferramentas
 
--   🎓 Concluindo Engenharia de Software
--   💼 Experiência com sistemas de gestão empresarial (ERP)
--   🔧 Gosto de ser flexível e resolver problemas com criatividade
--   🌱 Atualmente focado em **Java** para backend e **Python** para automação
--   🎯 Objetivo: Desenvolver um ERP 100% funcional e eficiente
--   💡 Interessado em IA aplicada à gestão de sistemas
+**Linguagens e manipulação de dados**
 
-### 📚 Filosofia
+- Python
+- SQL
+- Pandas
 
-> "Não busco a perfeição, mas a eficiência. Sou flexível e trabalho para melhorar o que pode ser melhorado."
+**Engenharia de Dados**
 
-### 📫 Como me encontrar
+- Apache Airflow
+- ETL e pipelines de dados
+- Modelagem de dados
 
-<div> 
-  <a href="https://www.linkedin.com/in/guilherme-lima-079a74257/" target="_blank">
-    <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank">
-  </a>
-</div>
+**Bancos de Dados**
+
+- Microsoft SQL Server
+- PostgreSQL
+- MongoDB
+- Supabase
+
+**Cloud e Infraestrutura**
+
+- AWS S3
+- Docker
+- Linux
+
+**Desenvolvimento e Ferramentas**
+
+- Git e GitHub
+- React Native
+- JavaScript
+- DBeaver
+- Power BI
+
+## 🚀 Projetos em Destaque
+
+### Conversor ZPL para SVG e PDF
+
+Ferramenta desenvolvida para otimizar o processamento e a impressão de etiquetas da Shopee.
+
+- Ampliação da capacidade de 16 para até 500 etiquetas por operação.
+- Redução do tempo de impressão de aproximadamente 2 horas para 5 minutos.
+- Armazenamento local de PDFs utilizando IndexedDB.
+- Histórico de códigos ZPL integrado ao Supabase.
+
+🔗 [Acessar projeto](https://conversorzpl.dincomp.com.br/)
+
+## 🎓 Formação
+
+- **Engenharia de Software** — Faculdade Estácio.
+- **Pós-graduação em Engenharia de Dados** — UNIASSELVI (em andamento).
+
+## 📫 Contato
+
+- [LinkedIn](https://www.linkedin.com/in/guilherme-lima-079a74257/)
+- [GitHub](https://github.com/theguilhermelima)
+- E-mail: guilhermelima@dincomp.com.br
 
 ---
 
-💬 Estou sempre aberto para trocar ideias sobre desenvolvimento, sistemas ERP, automação e tecnologia em geral!
+💡 Acredito que boas soluções surgem da combinação entre conhecimento técnico, compreensão dos problemas e capacidade de transformar ideias em aplicações reais.
