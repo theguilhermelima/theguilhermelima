@@ -74,7 +74,7 @@ Ferramenta desenvolvida para otimizar o processamento e a impressão de etiqueta
 ## 📫 Contato
 
 - [LinkedIn](https://www.linkedin.com/in/guilherme-lima-079a74257/)
-- [GitHub](https://github.com/theguilhermelima)
+- [Portifolio](https://theguilhermelima.github.io/theguilhermelima/)
 - E-mail: guilhermelima@dincomp.com.br
 
 ---
